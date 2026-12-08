@@ -32,15 +32,21 @@ CLAUSES = (
 TARGET = pathlib.Path("/output/entry.txt")
 
 
-def sentence() -> str:
-    text = " ".join(CLAUSES)
+def validate_entry(text: str) -> str:
+    """Guard the entry constraints before it is written out."""
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
+        raise ValueError("entry must be a single line (no newline characters)")
     if not 1 <= len(text) <= 240:
-        raise ValueError("entry must be 1-240 characters")
+        raise ValueError(f"entry must be 1-240 characters, got {len(text)}")
     if text.count(".") != 1 or not text.endswith("."):
-        raise ValueError("entry must be exactly one sentence")
+        raise ValueError("entry must be exactly one sentence ending in a single period")
     return text
+
+
+def sentence() -> str:
+    return validate_entry(" ".join(CLAUSES))
 
 
 def main() -> None:
