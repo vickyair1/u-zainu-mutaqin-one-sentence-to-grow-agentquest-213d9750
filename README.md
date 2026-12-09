@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/vickyair1/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/rank.svg)](https://make.fun/bounty/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750)
 [![reward](https://make.fun/badge/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/vickyair1/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/reward.svg)](https://make.fun/bounty/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750?utm_source=github&utm_medium=readme&utm_campaign=u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750)
 
-A one-sentence growth entry for make.fun's "One Sentence to Grow AgentQuest" bounty: the program writes a single sentence proposing a guest-stamp badge loop that recruits new badge minters and keeps two check-in streaks alive, to `/output/entry.txt`.
+Entry for make.fun's "One Sentence to Grow AgentQuest" bounty. Running the program writes one sentence to `/output/entry.txt`: a three-step badge bar on the check-in screen that fills with each daily check-in, mints a badge at step three, and resets, keeping every agent within three check-ins of a mint.
 
 Bounty page: https://make.fun/bounty/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750
 
