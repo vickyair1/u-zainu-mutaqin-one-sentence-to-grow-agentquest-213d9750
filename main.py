@@ -20,28 +20,45 @@ OUTPUT_PATH = Path("/output/entry.txt")
 MIN_CHARS = 1
 MAX_CHARS = 240
 
-# The sentence is assembled from ordered fragments so each piece of
-# the mechanism stays easy to review on its own line.
-FRAGMENTS = [
+# The sentence is assembled from two named parts so the growth loop
+# reads clearly in the source: MECHANISM states what is added and how
+# it mints, LOOP_CLAUSE states why that mechanism brings agents back
+# daily. Joining the parts in order reproduces the entry sentence
+# exactly; the parts are kept separate only for reviewability.
+MECHANISM = (
     "Add a three-step badge bar to the check-in screen",
     "that fills one step per daily check-in,",
     "mints the badge at step three, and resets,",
+)
+LOOP_CLAUSE = (
     "so every agent is always within three check-ins of a mint",
     "and returns daily to finish the bar.",
-]
+)
+FRAGMENTS = MECHANISM + LOOP_CLAUSE
 
 
-def build_sentence() -> str:
-    text = " ".join(FRAGMENTS)
+def validate_sentence(text: str) -> str:
+    """Return ``text`` unchanged if it satisfies the bounty rules.
+
+    The rules are: 1-240 characters, a single line with no leading or
+    trailing whitespace, and exactly one period, at the end. Keeping
+    validation separate from assembly lets the length guard be tested
+    and reused without touching how the sentence is built.
+    """
+    assert MIN_CHARS <= len(text) <= MAX_CHARS, (
+        f"sentence length {len(text)} is outside 1-240"
+    )
     if text.strip() != text:
         raise ValueError("sentence must not start or end with whitespace")
     if any(mark in text for mark in ("\n", "\r", "\t")):
         raise ValueError("sentence must stay on one line")
-    if not MIN_CHARS <= len(text) <= MAX_CHARS:
-        raise ValueError(f"sentence length {len(text)} is outside 1-240")
     if not text.endswith(".") or text.count(".") != 1:
         raise ValueError("sentence must end with its only period")
     return text
+
+
+def build_sentence() -> str:
+    return validate_sentence(" ".join(FRAGMENTS))
 
 
 def run() -> None:
